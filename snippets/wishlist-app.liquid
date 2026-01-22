@@ -1,0 +1,465 @@
+<!-- BEGIN app block: shopify://apps/wishlist-hero/blocks/app-embed/a9a5079b-59e8-47cb-b659-ecf1c60b9b72 -->
+{% if template contains 'product' %}
+  <script type="application/json" id="WH-ProductJson-product-template">{{ product | json }}</script>
+{% endif %}
+<script type="lazyload_int">
+  
+    window.wishlisthero_buttonProdPageClasses = [];
+  
+  
+    window.wishlisthero_cartDotClasses = [];
+  
+</script>
+<!-- BEGIN app snippet: extraStyles -->
+
+  <style></style>
+
+<!-- END app snippet -->
+<!-- BEGIN app snippet: renderAssets -->
+
+  <link
+    data-href="https://cdn.shopify.com/extensions/fc43722c-35b9-4479-91b3-11d58dbe9a56/wishlist-hero-43/assets/default.css" rel='stylesheet'>
+  <noscript><link href="//cdn.shopify.com/extensions/fc43722c-35b9-4479-91b3-11d58dbe9a56/wishlist-hero-43/assets/default.css" rel="stylesheet" type="text/css" media="all" /></noscript>
+  <script type="lazyload_int" data-src="https://cdn.shopify.com/extensions/fc43722c-35b9-4479-91b3-11d58dbe9a56/wishlist-hero-43/assets/default.js"></script>
+
+<!-- END app snippet -->
+
+
+<script type="lazyload_int">
+
+  try{
+  
+    var scr_bdl_path = "https://cdn.shopify.com/extensions/fc43722c-35b9-4479-91b3-11d58dbe9a56/wishlist-hero-43/assets/bundle2.js";
+    window._wh_asset_path = scr_bdl_path.substring(0,scr_bdl_path.lastIndexOf("/")) + "/";
+  
+
+  }catch(e){ console.log(e)}
+  try{
+
+  
+    window.WishListHero_setting = {"ButtonColor":"rgba(0, 0, 0, 1)","IconColor":"rgba(255, 255, 255, 1)","IconType":"Heart","IconTypeNum":"1","ThrdParty_Trans_active":false,"ButtonTextBeforeAdding":"Add to wishlist","ButtonTextAfterAdding":"ADDED TO WISHLIST","AnimationAfterAddition":"Blink","ButtonTextAddToCart":"ADD TO CART","ButtonTextOutOfStock":"OUT OF STOCK","ButtonTextAddAllToCart":"ADD ALL TO CART","ButtonTextRemoveAllToCart":"REMOVE ALL FROM WISHLIST","AddedProductNotificationText":"Product added to wishlist successfully","AddedProductToCartNotificationText":"Product added to cart successfully","ViewCartLinkText":"View Cart","SharePopup_TitleText":"Share My wishlist","SharePopup_shareBtnText":"Share wishlist","SharePopup_shareHederText":"Share on Social Networks","SharePopup_shareCopyText":"Or copy Wishlist link to share","SharePopup_shareCancelBtnText":"cancel","SharePopup_shareCopyBtnText":"copy","SharePopup_shareCopiedText":"Copied","SendEMailPopup_BtnText":"send email","SendEMailPopup_FromText":"Your Name","SendEMailPopup_ToText":"To email","SendEMailPopup_BodyText":"Note","SendEMailPopup_SendBtnText":"send","SendEMailPopup_SendNotificationText":"email sent successfully","SendEMailPopup_TitleText":"Send My Wislist via Email","AddProductMessageText":"Are you sure you want to add all items to cart ?","RemoveProductMessageText":"Are you sure you want to remove this item from your wishlist ?","RemoveAllProductMessageText":"Are you sure you want to remove all items from your wishlist ?","RemovedProductNotificationText":"Product removed from wishlist successfully","AddAllOutOfStockProductNotificationText":"There seems to have been an issue adding items to cart, please try again later","RemovePopupOkText":"ok","RemovePopup_HeaderText":"ARE YOU SURE?","ViewWishlistText":"View wishlist","EmptyWishlistText":"there are no items in this wishlist","BuyNowButtonText":"Buy Now","BuyNowButtonColor":"rgb(0, 0, 0)","BuyNowTextButtonColor":"rgb(255, 255, 255)","Wishlist_Title":"My Wishlist","WishlistHeaderTitleAlignment":"Left","WishlistProductImageSize":"Normal","PriceColor":"rgba(0, 0, 0, 1)","HeaderFontSize":"30","PriceFontSize":"18","ProductNameFontSize":"16","LaunchPointType":"header_menu","DisplayWishlistAs":"seprate_page","DisplayButtonAs":"icon_only","PopupSize":"md","ButtonUserConfirmationState":"confirmed","HideAddToCartButton":false,"NoRedirectAfterAddToCart":true,"DisableGuestCustomer":false,"LoginPopupContent":"Please login to save your wishlist across devices.","LoginPopupLoginBtnText":"Login","LoginPopupContentFontSize":"20","NotificationPopupPosition":"right","WishlistButtonTextColor":"rgba(255, 255, 255, 1)","EnableRemoveFromWishlistAfterAddButtonText":"Remove from wishlist","_id":"663c9b50abe6f4c5157de3ce","EnableCollection":false,"EnableShare":true,"RemovePowerBy":true,"EnableFBPixel":true,"DisapleApp":false,"FloatPointPossition":"bottom_right","HeartStateToggle":true,"HeaderMenuItemsIndicator":true,"EnableRemoveFromWishlistAfterAdd":true,"ShareViaEmailSubject":"Wish List from  ##wishlist_hero_share_email_customer_name##","DisablePopupNotification":true,"Shop":"ripplecollection.myshopify.com","shop":"ripplecollection.myshopify.com","Status":"Active","Plan":"SILVER"};
+    if(typeof(window.WishListHero_setting_theme_override) != "undefined"){
+                                                                window.WishListHero_setting = { 
+                                                                    ...window.WishListHero_setting,
+                                                                    ...window.WishListHero_setting_theme_override 
+                                                                };
+                                                            }
+                                                            // Done
+
+  
+
+  }catch(e){ console.error('Error loading config',e); }
+</script>
+
+  
+  <script type="lazyload_int" data-src="https://cdn.shopify.com/extensions/fc43722c-35b9-4479-91b3-11d58dbe9a56/wishlist-hero-43/assets/bundle2.js"></script>
+  
+
+
+{% if template contains 'collection' %}{% unless template contains 'list-collection'  %}
+  <script type="lazyload_int">
+    function wh_loadScript(scriptUrl) {
+    const script = document.createElement('script');
+                                        script.src = scriptUrl;
+                                        document.body.appendChild(script);
+                                        
+                                        return new Promise((res, rej) => {
+                                        script.onload = function() {
+                                        res();
+                                        }
+                                        script.onerror = function () {
+                                        rej();
+                                        }
+                                        });   
+                                        }
+                                        document.addEventListener("DOMContentLoaded",()=>{
+                                        wh_loadScript('https://cdn.jsdelivr.net/npm/arrive@2.4.1/src/arrive.min.js').then(function(){
+                                        document.arrive('.wishlist-hero-custom-button', function (wishlistButton) {
+                                        var ev = new CustomEvent('wishlist-hero-add-to-custom-element', {
+                                        detail: wishlistButton
+                                        });
+                                        document.dispatchEvent(ev);
+                                        });
+                                        });
+                                        });</script>
+{% endunless %}{% endif %}
+<!-- BEGIN app snippet: TransArray -->
+
+
+<script type="lazyload_int">
+  if (window.WishListHero_setting['ThrdParty_Trans_active']) {
+
+    
+      
+
+      window.WishListHero_setting["ButtonTextBeforeAdding"] = ""
+
+    
+      
+
+      window.WishListHero_setting["ButtonTextAfterAdding"] = ""
+
+    
+      
+
+      window.WishListHero_setting["ButtonTextAddToCart"] = ""
+
+    
+      
+
+      window.WishListHero_setting["ButtonTextOutOfStock"] = ""
+
+    
+      
+
+      window.WishListHero_setting["ButtonTextAddAllToCart"] = ""
+
+    
+      
+
+      window.WishListHero_setting["ButtonTextRemoveAllToCart"] = ""
+
+    
+      
+
+      window.WishListHero_setting["AddedProductNotificationText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["AddedProductToCartNotificationText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["ViewCartLinkText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SharePopup_TitleText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SharePopup_shareBtnText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SharePopup_shareHederText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SharePopup_shareCopyText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SharePopup_shareCancelBtnText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SharePopup_shareCopyBtnText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SendEMailPopup_BtnText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SendEMailPopup_FromText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SendEMailPopup_ToText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SendEMailPopup_BodyText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SendEMailPopup_SendBtnText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SendEMailPopup_SendNotificationText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["SendEMailPopup_TitleText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["AddProductMessageText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["RemoveProductMessageText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["RemoveAllProductMessageText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["RemovedProductNotificationText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["AddAllOutOfStockProductNotificationText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["RemovePopupOkText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["RemovePopup_HeaderText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["ViewWishlistText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["EmptyWishlistText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["BuyNowButtonText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["Wishlist_Title"] = ""
+
+    
+      
+
+      window.WishListHero_setting["LoginPopupContent"] = ""
+
+    
+      
+
+      window.WishListHero_setting["LoginPopupLoginBtnText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["EnableRemoveFromWishlistAfterAddButtonText"] = ""
+
+    
+      
+
+      window.WishListHero_setting["LowStockEmailSubject"] = ""
+
+    
+      
+
+      window.WishListHero_setting["OnSaleEmailSubject"] = ""
+
+    
+  }
+</script><!-- END app snippet -->
+
+<style>
+
+.product_section .product-gallery{
+position: relative;
+}
+
+#wishlist-hero-product-page-button{
+position: absolute;
+    right: 5px;
+}
+
+#wishlist-hero-product-page-button svg{
+font-size: 20px;
+}
+
+.site-header__icon span.wishlist-hero-items-count.wishlist-hero-items-count-exists {
+    display: none !important;
+}
+
+.wlh-svg-Icon{
+font-size: 18px !important;
+padding-top: 7px !important;
+}
+
+@media (min-width: 600px) {
+    .MuiGrid-grid-sm-6 {
+        flex-grow: 0;
+        max-width: 50% !important;
+        flex-basis: 50% !important;
+    }
+}
+
+.wishlisthero-floating {
+        position: absolute;
+        right: 5px;
+        top: 20px;
+        z-index: 23;
+        border-radius: 100%;
+    }
+
+    .wishlisthero-floating:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .wishlisthero-floating button {
+        font-size: 20px !important;
+        width: 40px !important;
+        padding: 0.125em 0 0 !important;
+    }
+
+#wishlist-hero-product-page-button .button:not(:active){
+box-shadow: unset !important;
+}
+
+@media (min-width: 600px) {
+    .MuiGrid-grid-sm-6 {
+max-width: 33.333333% !important;
+        flex-basis: 33.333333% !important;
+}
+}
+
+.wishlist-hero-list-card-footer-add-to-cart{
+border-radius: 20px !important;
+width: 100% !important;
+}
+
+</style>
+
+<script type="lazyload_int">
+    // ===============================
+	// CONFIGURATION PER THEME
+	// To use to get when a card is added - This has to be specific to product cards, note we can have mutlpile cards in site
+	var _whc_cardSelector = ".image__container";
+	// to get the link from within this card 
+	var _whc_linkInCardSelector = "a[href*='/products/']";
+	// Leave empty to use same card selector
+	var _whc_iconPlacementInCardSelector=""; 
+	// I: First Child below it  (default ) , B: before the selector, A: After the selector
+	var _whc_iconPlacementInCardMode="I";   
+	// THIS IS NOT TO BE USED NORMALLY, only left in place here to be used if needed by CS Agent for some themes
+	var _whc_productHandleExtractor= null;
+ 
+	// ===============================
+ 
+	var _wh_addIconsToCollectionViewCard = (_p_card)=>{
+			// 1. Detect cards, this one may need something like arrive js or similar plain js, using regular document ready alt in plain js fr now
+			try{
+				// 2. Card detcted , lets extract link to get handle of product
+				var _p_linkFoundHandle;
+				if( _whc_productHandleExtractor){
+					try{
+						_p_linkFoundHandle = _whc_productHandleExtractor(_p_card);
+					}catch(exErr){
+						console.log("[WH-Coll-Error] Error in the external product handle extractor", exErr, _p_card);
+					}
+				}
+				// Default and failover for custom handlers
+				if(!_p_linkFoundHandle){
+					var _p_linkFound = _p_card.querySelector(_whc_linkInCardSelector);
+					if(_p_linkFound && _p_linkFound.href){
+						var _p_linkPath = new URL(_p_linkFound.href).pathname;
+						_p_linkFoundHandle = _p_linkPath.substring(_p_linkPath.indexOf("/products/")+10);
+					}
+				}
+				if(_p_linkFoundHandle){
+					 // 2.1 Confirm button is not already added
+					 var _iconContainerElementOnPage = _whc_iconPlacementInCardSelector ? _p_card.querySelector(_whc_iconPlacementInCardSelector) :_p_card ;
+					 //if(_iconContainerElementOnPage && ! _iconContainerElementOnPage.querySelector(".wishlist-hero-custom-button[data-wlh-handle='"+_p_linkFoundHandle+"']") ){
+					 if(_iconContainerElementOnPage && ! _iconContainerElementOnPage.querySelector(".wishlist-hero-custom-button")){
+						console.log("call 10")
+						// 3. Now lets Prepare the div ( similar to quick view )
+						 var buttonDiv = document.createElement("div");
+						  buttonDiv.classList.add("wishlisthero-floating");
+						  buttonDiv.classList.add("wishlist-hero-custom-button");
+						  buttonDiv.setAttribute("data-wlh-handle", _p_linkFoundHandle);
+						  // TODO: have the two modes below configurable
+						  buttonDiv.setAttribute("data-wlh-mode", "icon_only");
+						  buttonDiv.setAttribute("data-wlh-view","Collection");
+ 
+						// 4. lets place the button in place			
+						switch(_whc_iconPlacementInCardMode){ 
+							 case "A":
+								 _iconContainerElementOnPage.parentNode.insertBefore(
+									 buttonDiv,
+									 _iconContainerElementOnPage.nextSibling
+								);
+								break;
+							 case "B":
+								 _iconContainerElementOnPage.parentNode.insertBefore(
+									 buttonDiv,
+									 _iconContainerElementOnPage
+								);
+								break;							
+							 case "I":
+							 default:
+								_iconContainerElementOnPage.insertBefore(
+									buttonDiv,
+									_iconContainerElementOnPage.firstChild
+								);
+								break;
+						}
+						// 5. Finally, trigger the JS event to prepare the buttons
+						var ev = new CustomEvent("wishlist-hero-add-to-custom-element", {
+							detail: buttonDiv,
+						});
+						document.dispatchEvent(ev);			
+					}
+				}
+			}catch(err){
+				console.log("[WH-Coll-Error] error adding element in place", err, _p_card);
+			}
+		// });
+ 
+	}
+ 
+ 
+	function wh_loadScript(scriptUrl) {
+		const script = document.createElement('script');
+		script.src = scriptUrl;
+		document.body.appendChild(script);
+		return new Promise((res, rej) => {
+			script.onload = function() {
+			res();
+			}
+			script.onerror = function () {
+			rej();
+			}
+		});   
+	}
+	document.addEventListener("DOMContentLoaded",()=>{
+		document.querySelectorAll(_whc_cardSelector).forEach((elem)=>{
+				_wh_addIconsToCollectionViewCard(elem);
+			})
+		wh_loadScript('https://cdn.jsdelivr.net/npm/arrive@2.4.1/src/arrive.min.js').then(function(){
+			document.arrive(_whc_cardSelector, function (elem) {
+				_wh_addIconsToCollectionViewCard(elem)
+			});
+		});
+	});
+</script><!-- END app app block -->

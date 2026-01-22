@@ -1,0 +1,24 @@
+{% if product.handle != 'the-multi-managed-snowboard' or product.handle == 'organic-cotton-yoga-jumpsuit-organic-black' %}
+  <!-- Your Widget HTML and Scripts for the Specific Product Page -->
+  <div class="sustainability-rating-cert">
+    <!-- React 18 -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.client.production.min.js"></script>
+    <script src="https://cloud-object-storage-cos-static-web-hosting-dpp-widget.s3-web.eu-de.cloud-object-storage.appdomain.cloud/section-cert.js" data-autoload="true"></script>
+  </div>
+
+  <style>
+    .sustainability-rating-cert {
+      margin-top: 10px;
+      padding: 10px;
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Sustainability Cert",
+  "settings": []
+}
+{% endschema %}

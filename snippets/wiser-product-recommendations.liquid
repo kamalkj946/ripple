@@ -1,0 +1,272 @@
+{% assign product_collection = product.collections.first %}
+{% assign current_product = product.handle %}
+{% assign popup_status = "0" %}
+{% assign evmemail_status = "0" %}
+{% assign wiser_view_products = "4" %}
+{% assign wiser_template = template %}
+{% assign wiser_recom_load = "0" %}
+{% if  wiser_template == 'index' and shop.metafields.evmWiser.index == "true" %}
+{% assign wiser_recom_load = "1" %}
+{% elsif wiser_template contains "product" %}
+{% assign wiser_recom_load = "1" %}
+{% elsif  wiser_template contains 'collection' and shop.metafields.evmWiser.collection== "true" %}
+{% assign wiser_recom_load = "1" %}
+{% elsif  wiser_template contains 'cart' and shop.metafields.evmWiser.cart == "true" %}
+{% assign wiser_recom_load = "1" %}
+{% elsif  wiser_template == '404' and shop.metafields.evmWiser.notfound == "true" %}
+{% assign wiser_recom_load = "1" %}
+{% elsif  wiser_template == 'search' and shop.metafields.evmWiser.search == "true" %}
+{% assign wiser_recom_load = "1" %}
+{% else %}
+{% if shop.metafields.evmWiser.other == "true" %}
+{% assign wiser_recom_load = "1" %}
+{% endif %}
+{% if shop.metafields.evmWiser.myaccount == "true" %}
+{% assign wiser_recom_load = "1" %}
+{% endif %}
+{% if shop.metafields.evmBundleDisc.BundleDiscountOnOff == "active" %}
+  {% assign wiser_recom_load = "1" %}
+{% endif %}
+{% endif %}
+
+{% if popup_status == "1" %}
+{% assign wiser_recom_load = "1" %}
+{% endif %}
+
+
+
+
+
+{% assign iswiserinstalled = false %}
+{% if content_for_header contains 'wiser_script.js' %} {% assign iswiserinstalled = true %} {% endif %}
+
+
+ {% if product %}
+{% assign collectionIDs = product.collections | map: 'id' | join: ',' %}
+{% assign collectionhandles = product.collections | map: 'handle' | join: ',' %}
+{% assign tids = product.tags | join: ","  | escape %}
+ 
+{% assign wsProducttype = "" %}
+{% endif %}
+
+{% if customer %}
+{% assign customerId = customer.id %}
+{% endif %}
+
+
+<!-- BEGIN app block: shopify://apps/wiser-product-recommendations/blocks/wiser-block/3f966edc-9a4a-465c-a4df-436d2a39160d --><!-- BEGIN app snippet: wiserMnyFrmt --><script type="lazyload_int">
+  var ShopifyWsObj = {};
+  ShopifyWsObj.wsMnyFrmt = {{ shop.money_format | json }};
+  ShopifyWsObj.wsGetMnyFrmt = function (wsCents, wsfrmt) {
+    if (typeof wsCents == 'string') {
+      wsCents = wsCents.replace('.', '');
+    }
+    var wsValue = '';
+    var wsPlcHldrRgx = /\{\{\s*(\w+)\s*\}\}/;
+    var wsFrmtString = wsfrmt || this.wsMnyFrmt;
+    function defaultOption(wsOpt, wsDef) {
+      return typeof wsOpt == 'undefined' ? wsDef : wsOpt;
+    }
+    function formatWithDelimiters(wsNumber, wsPrecision, wsThousands, wsDecimal) {
+      wsPrecision = defaultOption(wsPrecision, 2);
+      wsThousands = defaultOption(wsThousands, ',');
+      wsDecimal = defaultOption(wsDecimal, '.');
+      if (isNaN(wsNumber) || wsNumber == null) {
+        return 0;
+      }
+      wsNumber = (wsNumber / 100.0).toFixed(wsPrecision);
+      var wsParts = wsNumber.split('.'),
+        wsDollars = wsParts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + wsThousands),
+        wsCents = wsParts[1] ? wsDecimal + wsParts[1] : '';
+      return wsDollars + wsCents;
+    }
+    switch (wsFrmtString.match(wsPlcHldrRgx)[1]) {
+      case 'amount':
+        wsValue = formatWithDelimiters(wsCents, 2);
+        break;
+      case 'amount_no_decimals':
+        wsValue = formatWithDelimiters(wsCents, 0);
+        break;
+      case 'amount_with_comma_separator':
+        wsValue = formatWithDelimiters(wsCents, 2, '.', ',');
+        break;
+      case 'amount_no_decimals_with_comma_separator':
+        wsValue = formatWithDelimiters(wsCents, 0, '.', ',');
+        break;
+    }
+    return wsFrmtString.replace(wsPlcHldrRgx, wsValue);
+  };
+</script><!-- END app snippet -->
+<!-- BEGIN app snippet: wiser -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script type="lazyload_int">
+    var wiser_view_products = "{{ wiser_view_products | plus: 1  }}";
+    var current_productid = "{{ product.id }}";  
+    function wsIncludeWiserRecom(wsScriptUrl, $wsChkJquery) {
+      let $wsScriptTag = document.createElement('script');
+      $wsScriptTag.src = wsScriptUrl;
+      if ($wsChkJquery == 1) { $wsScriptTag.setAttribute('defer', true); }
+      if ($wsChkJquery != 1) {
+        $wsScriptTag.setAttribute('async', true);
+        $wsScriptTag.setAttribute('evm-ws-shop-id', '{{ shop.id }}');
+        $wsScriptTag.setAttribute('ws-recom-embed', 'true');
+        $wsScriptTag.setAttribute('ws-data-evmpopup', '');
+        $wsScriptTag.setAttribute('data-maincollection-id', '{{collection.id}}');
+        $wsScriptTag.setAttribute('data-productid', '{{ product.id }}');
+        $wsScriptTag.setAttribute('data-page', '{{ template.name }}');
+        $wsScriptTag.setAttribute('ws-blog-tags', '');
+        $wsScriptTag.setAttribute('ws-data-evmemail', '');
+        $wsScriptTag.setAttribute('data-phandle', "{{current_product}}");
+        $wsScriptTag.setAttribute('data-shop-id', 'ripplecollection.myshopify.com');
+        $wsScriptTag.type = 'text/javascript';
+      }
+      document.getElementsByTagName('head').item(0).appendChild($wsScriptTag);
+    }
+    var $wsChkWsRecomScript = document.querySelector('script[evm-ws-shop-id]');
+    if ($wsChkWsRecomScript == null) {
+       wsIncludeWiserRecom("https://cdn.shopify.com/extensions/46819184-7e84-4265-974b-14a4ea4ae512/wiser-product-recommendations-580/assets/ws_jquery_js_2.2.4.js?version={{ 'now' | date: '%m%d%H%M%S' }}", 1);
+      
+      
+      
+        wsIncludeWiserRecom("https://wiser.expertvillagemedia.com/assets/js/wiser_recom.js?version={{ 'now' | date: '%m%d%H%M%S' }}", 0);
+      
+      var evmcollectionhandle = '{{ collectionhandles }}' ? '{{ collectionhandles }}'.split(',') : [];  
+      var evmcustomerId = '{{ customerId }}' ? '{{ customerId }}' : "";
+      window.evmWSSettings = {
+        collections: [{{ collectionIDs }}],
+        collectionhandles :evmcollectionhandle,
+        tags: '{{ tids }}'.split(','),
+        pagehandle:"{{ page.handle }}",
+        moneyFormat: {{ shop.money_format | json }},
+        moneyFormatWithCurrency: {{ shop.money_with_currency_format | json }},
+        currency: "{{ shop.currency }}",
+        domain: "{{ shop.domain }}",
+        product_type: "{{product.type}}",
+        product_vendor: "{{product.vendor}}",
+        customerId: evmcustomerId,
+        customerEmail:"{{customer.email}}",
+      }
+        {% if wiser_template contains "product" %}  
+        /* this code work for specific user */
+        var wiser_today_date = '{{ "now" | date: "%Y-%m-%d" }}';
+        
+        if(localStorage.getItem('wisede_browse_' + wiser_today_date)==undefined) {
+          for (var i = 0; i < localStorage.length; i++) {
+            if (localStorage.key(i).substring(0,14) == 'wisede_browse_') { localStorage.removeItem(localStorage.key(i)); }
+          }
+          localStorage.setItem('wisede_browse_' + wiser_today_date,1);
+          localStorage.removeItem('wi_related_browse');
+          localStorage.removeItem('wi_recent_products');
+        }
+        /* create wi_related_browse id localstorage */
+        if(localStorage.getItem('wi_related_browse') == null) {
+          var evmproductIds = [];
+          evmproductIds.push(current_productid);
+        } else {
+          var evmproductIds = JSON.parse(localStorage.getItem('wi_related_browse'));
+          var wsChkAiExistVal = evmproductIds.indexOf(current_productid);
+          if (wsChkAiExistVal > -1) { evmproductIds.splice(wsChkAiExistVal, 1); }
+          evmproductIds.push(current_productid);
+          evmproductIds = evmproductIds.slice(-5);
+        }
+        /* create recently view product object */
+        var evmVariantDetails = [];
+        var evmImageDetails = [];
+        var wsVariCnt = 0;
+        var wsImgCnt = 0;
+        {% for variant in product.variants %}
+          var featured_media = "files/CopyofIMG_5276_293f5976-7835-4caf-82aa-afecb43bf7f9.jpg";
+          if(wsVariCnt < 50) {
+            evmVariantDetails.push({
+              id : "{{variant.id}}",
+              title : "{{variant.title | escape }}",
+              available: true, 
+              price : "{{ variant.price  | divided_by: 100.00 }}",
+              compare_at_price : "{{ variant.compare_at_price  | divided_by: 100.00 }}",
+              inventory_policy : "{{ variant.inventory_policy }}",
+              option1: "{{ variant.option1 }}",
+              option2: "{{ variant.option2 }}",
+              inventory_quantity : "{{ variant.inventory_quantity }}",
+              image: (featured_media) ? "{{ variant.featured_media | img_url : 'master' }}" : null,
+            });
+            wsVariCnt++;
+          }
+        {% endfor %}
+        {% for image in product.images %}
+          (wsImgCnt < 4) ? evmImageDetails.push({ src : '{{ image.src | img_url : 'master' }}' }) : '';
+          wsImgCnt++;
+        {% endfor %}  
+        var wsRcntProds = { 
+          id : "{{product.id}}",
+          title : "{{product.title | escape }}",
+          handle : "{{product.handle}}",
+          tags    :'{{ tagIDs }}',
+          variants : evmVariantDetails,
+          images : evmImageDetails,
+          image : "{{ product.featured_image  | img_url : 'master' }}",
+          vendor : "{{ product.vendor }}",
+          product_type : "{{ product.type }}",
+          published_at : "{{ product.published_at }}"
+        };
+        function getKeyIfValueExists(wsOldArr, wsCurrValue) {
+          return wsOldArr.filter(obj => !Object.values(obj).includes(wsCurrValue));
+        }
+        if(localStorage.getItem('wi_recent_products') == null) {
+          var evmProductDetails = { pdetails: [] };
+          evmProductDetails.pdetails.push(wsRcntProds);
+        } else {
+          var evmProductDetails = {};
+          var wsProdDtlsObj = JSON.parse(localStorage.getItem('wi_recent_products'));
+          var wsProdDtls = getKeyIfValueExists(wsProdDtlsObj.pdetails, current_productid)
+          wsProdDtls.push(wsRcntProds);
+          wsProdDtls = wsProdDtls.slice(-wiser_view_products);
+          evmProductDetails.pdetails = wsProdDtls;
+        }
+        if(evmproductIds.length > 0) {
+          localStorage.setItem('wi_related_browse',JSON.stringify(evmproductIds));
+          localStorage.setItem('wi_recent_products',JSON.stringify(evmProductDetails));
+        }
+        if(localStorage.getItem('wis_customer_browsed')==undefined) {
+          var evmproductIdsCustBrsd = [];
+          evmproductIdsCustBrsd.push(current_productid);
+        } else {
+          var evmproductIdsCustBrsd = localStorage.getItem('wis_customer_browsed');
+          evmproductIdsCustBrsd = JSON.parse(evmproductIdsCustBrsd);
+          var wiser_total = evmproductIdsCustBrsd.length;
+          if(wiser_total == 20) evmproductIdsCustBrsd.splice(0, 1);
+          var evmindex = evmproductIdsCustBrsd.indexOf(current_productid);
+          if(evmindex == -1) {
+            evmproductIdsCustBrsd.push(current_productid);
+          } else {
+            evmproductIdsCustBrsd.splice(evmindex, 1);
+            evmproductIdsCustBrsd.push(current_productid);
+          }
+        }
+        if(evmproductIdsCustBrsd.length > 0) { localStorage.setItem('wis_customer_browsed',JSON.stringify(evmproductIdsCustBrsd)); }{% endif %}
+      
+    } else if ($wsChkWsRecomScript != null) {
+      $wsChkWsRecomScript.setAttribute('ws-data-evmpopup', '');
+      $wsChkWsRecomScript.setAttribute('ws-data-evmemail', '');
+    }
+  </script>
+
+<!-- END app snippet -->
+<!-- END app app block -->

@@ -1,0 +1,42 @@
+<script
+  type="application/json"
+  data-section-type="custom-liquid"
+  data-section-id="{{ section.id }}"
+>
+</script>
+
+<section class="section">
+  <div class="container">
+    <div class="one-whole column">
+        {% capture apps_lazy %}
+            {{ section.settings.custom_liquid }}
+        {% endcapture %}
+          {{ apps_lazy | replace: '<script type="text/javascript">', '<script type="lazyload_int">' }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Custom liquid",
+    "class": "shopify-section--custom-liquid",
+    "settings": [
+      {
+        "type": "liquid",
+        "id": "custom_liquid",
+        "label": "Custom liquid"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Custom liquid",
+        "category": "Content"
+      }
+    ],
+    "disabled_on": {
+      "groups": [
+        "*"
+      ]
+    }
+  }
+{% endschema %}

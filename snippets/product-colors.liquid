@@ -1,0 +1,37 @@
+<fieldset class="swatch is-flex is-flex-wrap" data-option-index="0">
+  {% comment %} talas 11.12.2022 changed condition{% assign colors = product.metafields.color.list.value %}
+  did it for having swatches in featured product section{% endcomment %}
+  {% if product.metafields.color.list.size > 0 %}
+    {% assign colors = product.metafields.color.list.value %}
+    {% assign handlee = product.handle %}
+  {% else %}
+    {% assign colors = my_colors | remove:"[" | remove:"]" | remove:'"' | split:"," %}
+    {% assign handlee = my_handle %}
+  {% endif %}
+  {% for color in colors %}
+    {% assign color_handle = color | handle %}
+    {% if handlee contains color_handle %}
+      {% assign url = handlee | split: color_handle | first %}
+      {% assign color_name = color %}
+    {% endif %}
+  {% endfor %}
+  <legend class="option-title label">
+    <span class="options-selection__option-name">Color: <span>{{ color_name }}</span></span>
+    <input  id="color" type="hidden" name="properties[Color]" value="{{ color_name }}">
+  </legend>
+  {% for color in colors %}
+    {% assign color_handle = color | handle %}
+    <div class="swatch__options">
+      <div class="swatch__option">
+        <div class="swatch-element color {{ color | handle }}-swatch">
+          <div class="tooltip">{{ color }}</div>
+          <label class="swatch-label{% if handlee contains color_handle %} active{% endif %}" {% unless color_handle != blank %}style="background-color: {{ color }}; {% endunless %}">
+            <a href="/products/{{ url | append: color_handle }}">
+              <img class="swatch__image " src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-class="LazyLoad" data-src="{{ color_handle | append: '.png' | file_img_url: '50x' }}" alt="">
+            </a>
+          </label>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</fieldset>

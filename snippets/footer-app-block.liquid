@@ -1,0 +1,254 @@
+{% comment %}
+  {% render 'growwave-app' %}
+
+{% render 'market-selector' %}
+{% render 'market-selector2' %}
+{% endcomment %}
+
+{% render 'geo-popup' %}
+<div id="shopify-block-2102808784413787648" class="shopify-block shopify-app-block"><script type="lazyload_int">
+        window.cartbiteMainJsUrl="https://s1.staq-cdn.com/grow/api/js/10744312/main.js?sId=10744312&v=UDE1P6H4181DXW4LT5LALGAB";
+        setTimeout(async ()=>{
+          if(!window.growAppEmbedLoaded){
+            !async function(){window.growAppEmbedLoaded=!0;let t=async()=>{if(window.growClient)return;window.cartbiteMainJsUrl||await new Promise(t=>{setTimeout(()=>{t()},1e3)}),window.cartbiteMainJsUrl||(window.cartbiteMainJsUrl=`https://s1.staq-cdn.com/grow/api/js/main.js?sId=${encodeURIComponent(Shopify.shop)}&v=${new Date().valueOf()}&cfs=skip`);let t=document.createElement("script");t.src=window.cartbiteMainJsUrl,t.async=!0,document.getElementsByTagName("head")[0].appendChild(t)};await t(),setTimeout(async()=>{let a=!1;try{a=window.growClient||(await (await fetch("https://s1.staq-cdn.com/api/status")).json()).isActive}catch(s){console.error("Error in getting script from cdn",s)}a||(window.cartbiteMainJsUrl=window.cartbiteMainJsUrl.replace("https://s1.staq-cdn.com","https://js-server.staqlab.com"),await t())},1e3)}();
+          }
+        },1500);
+        window.gwProductInventoryPolicy={};window.gwProductInventoryQuantity={};
+        {% if template contains 'product' %}
+          {% for variant in product.variants %}
+            window.gwProductInventoryPolicy[{{ variant.id }}]= "{{ variant.inventory_policy }}";
+          {% endfor %}
+        {% for variant in product.variants %}
+          window.gwProductInventoryQuantity[{{ variant.id }}]= "{{ variant.inventory_quantity }}";
+        {% endfor %}
+        {% endif %}
+        </script>
+
+</div>
+
+
+<div
+  id="shopify-block-9094328589753815681"
+  class="shopify-block shopify-app-block"
+>
+  <script type="application/javascript">
+    window.hextom_fsb_meta = {
+      p1: [],
+      p2: {},
+      p3: [],
+    };
+
+    window.hextom_fsb_config = {
+      shop_active: "yes",
+      record: true,
+      bars: [
+        {
+          bar_id: 465535,
+          position: "top_cover",
+          opacity: 1.0,
+          background_color: "#9CA3B3",
+          text_color_one: "#000000",
+          text_color_two: "#b2ff96",
+          font: "inherit",
+          font_size: 18.0,
+          bar_height: 30,
+          bar_padding: 10.0,
+          message_one:
+            "Free shipping for orders over {{currency_symbol}}{{goal}}",
+          message_two:
+            "Only {{currency_symbol}}{{remainder}} away from free shipping",
+          message_two_2:
+            "You got free shipping, Only {{currency_symbol}}{{remainder_2}} away from 2-day free shipping",
+          message_three: "Congratulations! You've got free shipping",
+          message_four:
+            "This item does not count toward achieving free shipping",
+          message_five:
+            "This item does not qualify for free shipping. Shipping fees will apply.",
+          message_six:
+            "At least one item in your cart does not qualify for free shipping:",
+          show_time: 0.0,
+          interval_time: 0.0,
+          display_page: ":/cart",
+          exclude_page: "no",
+          schedule_enabled: false,
+          start_on: "2023-08-21T10:22:10.173565+00:00",
+          end_on: "",
+          new_tab: false,
+          entire_bar_clickable: false,
+          bar_link: "https://apps.shopify.com/partners/hextom",
+          countries: "US",
+          exclude_countries: "",
+          auto_currency: false,
+          currency_code: "USD",
+          currency_exchange_rate: 1.0,
+          currency_symbol: "$",
+          goal: 199.0,
+          goal_2: 0.0,
+          animation_time: 0.0,
+          background_type: "color",
+          background_pic: "",
+          gradient_color_1: "#FF6162",
+          gradient_color_2: "#FF9766",
+          gradient_color_3: "",
+          gradient_degree: 90,
+          background_moving_speed: 0,
+          target_device: "all",
+          visitor_currency_code: "",
+          close_option: false,
+          custom_code: "",
+          translation: "",
+          locales: [],
+          selected_customers_type: "all",
+          selected_customers_tag: "",
+          selected_customers_spent: 0.0,
+          excluded_customers_type: "no_customers",
+          excluded_customers_tag: "",
+          excluded_customers_spent: 0.0,
+          target_products_type: "all",
+          currency_symbol_position: "before",
+          progress_bar_display: true,
+          progress_bar_color_1: "#b2ff96",
+          progress_bar_color_2: "#b1dbce",
+          progress_bar_color_bg: "#ffffff",
+          progress_bar_gradient: false,
+          progress_bar_border_radius: 30,
+          progress_bar_height: 6,
+          progress_bar_margin_top: 9,
+          progress_bar_margin_bottom: 6,
+          progress_bar_width_percentage: 24,
+          excluded_products: "",
+          incurred_fee_products: "",
+          excluded_message_type: "special",
+          incurred_message_type: "special",
+          incurred_fee_products_list_in_message: true,
+          button_link_insert_language_code: true,
+          targeted_markets_region_codes: "",
+        },
+      ],
+      theme: { theme_id: "134022594740", is_xhr: true },
+    };
+  </script>
+</div>
+{% if canonical_url contains '/happy-customers' %}
+  {{ shop.metafields.loox["global_html_body"] }}
+{% else %}
+  {{ shop.metafields.loox["global_html_body"] | replace: 'async src="https://loox.io/', 'type="lazyload_int" data-src="https://loox.io/'}}
+{% endif %}
+<div id="shopify-block-17824471530847535147" class="shopify-block shopify-app-block">
+  <div id="widget-config">
+    {"statementLink":"","footerHtml":"","hideMobile":false,"hideTrigger":false,"disableBgProcess":false,"language":"en","position":"left","leadColor":"#030303","triggerColor":"#000000","triggerRadius":"50%","triggerPositionX":"right","triggerPositionY":"center","triggerIcon":"wheels","triggerSize":"medium","triggerOffsetX":20,"triggerOffsetY":20,"mobile":{"triggerSize":"small","triggerPositionX":"right","triggerPositionY":"center","triggerOffsetX":10,"triggerOffsetY":10,"triggerRadius":"50%"}}
+  </div>
+  <div id="widget-status"></div>
+  <script type="lazyload_int">
+    (
+        function () {
+            const s = document.createElement('script');
+            const h = document.querySelector('head') || document.body;
+            const widgetConfigEle = document.getElementById('widget-config');
+            const widgetConfig = widgetConfigEle.innerHTML;
+            widgetConfigEle.style.display = 'none';
+
+            const widgetStatusEle = document.getElementById('widget-status');
+            const widgetStatus = widgetStatusEle.innerHTML;
+            widgetStatusEle.style.display = 'none';
+            s.src = 'https://acsbapp.com/apps/app/dist/js/app.js';
+            s.async = true;
+            s.onload = function () {
+                acsbJS.init(JSON.parse(widgetConfig));
+            };
+            if (widgetStatus === '' || widgetStatus === 'true') {
+                h.appendChild(s);
+            }
+        })();
+  </script>
+</div>
+
+
+
+<script type="lazyload_int">  
+        setInterval(function() {
+            var lazyScript = document.querySelectorAll("script[type=lazyload_int]");
+            for (i = 0; i < lazyScript.length; i++) {
+                var script_element = document.createElement("script");
+                script_element.src = lazyScript[i].getAttribute("data-src");
+                lazyScript[i].parentNode.insertBefore(script_element, lazyScript[i]);
+                lazyScript[i].parentNode.removeChild(lazyScript[i]);
+            }
+        }, 1000);
+        lazyIframe = document.querySelectorAll("iframe");
+    	lazyIframe.forEach(function(a) {
+    		if (a.dataset.src != null && a.dataset.src != "") {
+    			a.src = a.dataset.src;
+    			delete a.dataset.src;
+    		}
+    	});    
+</script>
+<script type="lazyload_int">
+  setTimeout(function() {
+    jQuery('#FreeShippingBanner').appendTo('.announcement-bar__text');
+  }, 1500);
+</script>
+<script type="lazyload_int">
+    document.addEventListener('DOMContentLoaded', function () {
+        setInterval(function() {
+            var images = document.querySelectorAll('img[datalate-srcset][data-done="Loaded"]');
+            if(images){
+            images.forEach(function (img) {
+                    var dataSrcsetValue = img.getAttribute('datalate-srcset');
+                    img.setAttribute('srcset', dataSrcsetValue);
+                    img.removeAttribute('datalate-srcset');
+            });
+            }
+        }, 1000);
+    });
+</script>
+{% if template contains 'product' %}
+<script> 
+const variantTriggers = document.querySelectorAll('[data-variant-image-id]');
+const galleryMain = document.querySelector('.product-gallery__main');
+
+let prodflkty = null;
+
+if (galleryMain) {
+    variantTriggers.forEach(trigger => {
+        trigger.addEventListener('click', function() {
+            const variantId = this.dataset.variantImageId;
+            const matchingImages = document.querySelector(`[data-variant-image="${variantId}"]`);
+            if (!matchingImages) return;
+            if (window.innerWidth < 799) {
+                prodflkty = new window.customFlickity('.product-gallery__main');
+                const index = prodflkty.slides.findIndex(slide => {
+                    return slide.cells[0].element === matchingImages;
+                });
+                if (index !== -1) {
+                    prodflkty.select(index);
+                }
+            } else {
+                galleryMain.prepend(matchingImages);
+            }
+        });
+    });
+} 
+if(document.querySelector('.swatch input:checked+.swatch-element') && window.innerWidth >= 799){
+  document.querySelector('.swatch input:checked+.swatch-element').click(); 
+}  
+</script>
+{% endif %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const startinterval = setInterval(() => {
+        if (!document.documentElement.classList.contains("xh") && document.documentElement.classList.contains("mainopt")) {
+            const mouseMoveEvent = new MouseEvent('mousemove', {
+                bubbles: true,
+                cancelable: true,
+                clientX: 100,
+                clientY: 150
+            });
+            document.dispatchEvent(mouseMoveEvent);
+        } else {
+            clearInterval(startinterval);
+            console.log("stoped")
+        }
+    }, 100);
+});
+</script>

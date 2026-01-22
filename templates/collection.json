@@ -1,0 +1,244 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "settings": {}
+    },
+    "shogun-above": {
+      "type": "shogun-above",
+      "settings": {}
+    },
+    "3270e296-d261-4f50-8421-c8e030dfef63": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"collection-sec\">\n<h2>{{ collection.title }}</h2>\n</div>\n{% if collection.description != blank %}\n<div class=\"collection__description content has-padding-bottom\">{{ collection.description }}\n<a onclick=\"read_more_read_less()\" id=\"readMore\">Read more</a>\n</div>\n{% endif %}\n<style>#moreText{display:none}.collection-sec h2,span{letter-spacing:3px}.collection-sec{text-align:center;padding:20px 0 0}.collection-sec h2{font-weight:700;font-size:26px;text-transform:uppercase}div,select#sort-by{letter-spacing:2px}a#readMore{text-decoration:underline}</style>\n\n<script>\nfunction read_more_read_less() {\nvar dots = document.getElementById(\"dots\");\nvar moreText = document.getElementById(\"moreText\");\nvar btnText = document.getElementById(\"readMore\");\n\nif (dots.style.display === \"none\") {\ndots.style.display = \"inline\";\nbtnText.innerHTML = \"Read more\";\nmoreText.style.display = \"none\";\n} else {\ndots.style.display = \"none\";\nbtnText.innerHTML = \"Read less\";\nmoreText.style.display = \"inline\";\n}\n}\n</script>\n<a href=\"{{ collection.metafields.custom.button_1_link }}\" class=\"cl-shop-all\">{{ collection.metafields.custom.button_1_text }}</a>\n<a href=\"{{ collection.metafields.custom.button_2_link }}\" class=\"cl-shop-all\">{{ collection.metafields.custom.button_2_text }}</a>"
+      }
+    },
+    "banner": {
+      "type": "fallback_image_banner",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "image_darken": false,
+        "width": "standard",
+        "banner_height": "small",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "css_class": "",
+        "custom_css": "h1.banner__heading.title {\n    display: none;\n}"
+      }
+    },
+    "subcollections": {
+      "type": "subcollections",
+      "disabled": true,
+      "settings": {
+        "collections_per_row": 3,
+        "mobile_collections_per_row": "1",
+        "align_height": false,
+        "collection_height": 400,
+        "button_style": "button--secondary",
+        "overlay_background": "#939393",
+        "overlay_background_opacity": 70,
+        "overlay_text": "#ffffff",
+        "collection_title_below_image": false,
+        "width": "standard",
+        "padding_top": 20,
+        "padding_bottom": 0,
+        "css_class": "",
+        "custom_css": ""
+      }
+    },
+    "16617615699316af7b": {
+      "type": "apps",
+      "settings": {
+        "width": "standard",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "css_class": "",
+        "custom_css": ".container.has-heading-divider-below {\n    display: none;\n}"
+      }
+    },
+    "main": {
+      "type": "collection__main-boost-pfs-original",
+      "blocks": {
+        "18a5ecb9-d5ab-42ff-84ca-2df9dbd88b78": {
+          "type": "faceted_filtering",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "18a5ecb9-d5ab-42ff-84ca-2df9dbd88b78"
+      ],
+      "settings": {
+        "collection_breadcrumb": false,
+        "collection_tags": false,
+        "collection_sort": true,
+        "show_sidebar": true,
+        "sidebar_position": "left",
+        "show_promo_banner": false,
+        "image_darken": true,
+        "promo_title": "Special sale on now!",
+        "promo_text": "<p>Description of promotion with lots of details.</p>",
+        "banner_height": "medium",
+        "align_height": false,
+        "collection_height": 200,
+        "products_per_row": 3,
+        "mobile_products_per_row": "2",
+        "pagination_limit": 30,
+        "pagination_type": "load_more",
+        "width": "standard",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "css_class": "",
+        "custom_css": ".two-fifths:has(h1) {\n    display: none;\n}"
+      }
+    },
+    "shogun-below": {
+      "type": "shogun-below",
+      "settings": {}
+    },
+    "1d46e541-fb71-4331-9763-e14c242b255d": {
+      "type": "index__featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Featured collection{{ collection.title }}",
+        "collection": "{{ collection }}",
+        "products_per": 5,
+        "products_limit": 10,
+        "align_height": false,
+        "collection_height": 200,
+        "button_label": "",
+        "button_style": "button--primary",
+        "collection_style": "grid",
+        "width": "wide",
+        "show_gutter": true,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "animation": "none",
+        "collection_layout_mobile": "grid",
+        "mobile_products_per_row": "1",
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "css_class": "",
+        "custom_css": ""
+      }
+    },
+    "6bbd6fe5-780c-4e07-a4a8-e13f267bd25c": {
+      "type": "index__featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Featured collection",
+        "collection": "",
+        "products_per": 5,
+        "products_limit": 10,
+        "align_height": false,
+        "collection_height": 200,
+        "button_label": "",
+        "button_style": "button--primary",
+        "collection_style": "grid",
+        "width": "wide",
+        "show_gutter": true,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "animation": "none",
+        "collection_layout_mobile": "grid",
+        "mobile_products_per_row": "1",
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "css_class": "",
+        "custom_css": ""
+      }
+    },
+    "0e240833-8587-4ab1-8ef8-be61b99fefe0": {
+      "type": "index__featured-promotions",
+      "blocks": {
+        "template--16038510985396__0e240833-8587-4ab1-8ef8-be61b99fefe0-image-1": {
+          "type": "image",
+          "settings": {
+            "icon_label": "truck",
+            "title": "Special deal",
+            "text": "<p>Promotion description details.</p>",
+            "link": "",
+            "overlay_text": "rgba(0,0,0,0)",
+            "overlay_background": "rgba(0,0,0,0)",
+            "overlay_background_opacity": 70
+          }
+        },
+        "template--16038510985396__0e240833-8587-4ab1-8ef8-be61b99fefe0-image-2": {
+          "type": "image",
+          "settings": {
+            "icon_label": "bag",
+            "title": "Special deal",
+            "text": "<p>Promotion description details.</p>",
+            "link": "",
+            "overlay_text": "rgba(0,0,0,0)",
+            "overlay_background": "rgba(0,0,0,0)",
+            "overlay_background_opacity": 70
+          }
+        },
+        "template--16038510985396__0e240833-8587-4ab1-8ef8-be61b99fefe0-image-3": {
+          "type": "image",
+          "settings": {
+            "icon_label": "tag",
+            "title": "Special deal",
+            "text": "<p>Promotion description details.</p>",
+            "link": "",
+            "overlay_text": "rgba(0,0,0,0)",
+            "overlay_background": "rgba(0,0,0,0)",
+            "overlay_background_opacity": 70
+          }
+        }
+      },
+      "block_order": [
+        "template--16038510985396__0e240833-8587-4ab1-8ef8-be61b99fefe0-image-1",
+        "template--16038510985396__0e240833-8587-4ab1-8ef8-be61b99fefe0-image-2",
+        "template--16038510985396__0e240833-8587-4ab1-8ef8-be61b99fefe0-image-3"
+      ],
+      "disabled": true,
+      "settings": {
+        "border_radius": 0,
+        "crop_images": true,
+        "show_border": true,
+        "overlay_text": "#ffffff",
+        "overlay_background": "#939393",
+        "overlay_background_opacity": 70,
+        "width": "standard",
+        "show_gutter": true,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "animation": "none",
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "css_class": "",
+        "custom_css": ""
+      }
+    },
+    "shogun-optimizer": {
+      "type": "shogun-optimizer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "shogun-helper",
+    "shogun-above",
+    "3270e296-d261-4f50-8421-c8e030dfef63",
+    "banner",
+    "subcollections",
+    "16617615699316af7b",
+    "main",
+    "shogun-below",
+    "1d46e541-fb71-4331-9763-e14c242b255d",
+    "6bbd6fe5-780c-4e07-a4a8-e13f267bd25c",
+    "0e240833-8587-4ab1-8ef8-be61b99fefe0",
+    "shogun-optimizer"
+  ]
+}
