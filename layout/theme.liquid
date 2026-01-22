@@ -134,7 +134,7 @@
             {{ content_for_header }}
         {%- else -%}
             {% capture content_for_header2 %}{{ content_for_header }}{% endcapture %}
-            {{ content_for_header2 | replace: ' async="async" ', ' type="lazyload_int" ' | replace: ' defer="defer" ', ' type="lazyload_int" ' | replace: " src=", " data-src="| replace: "DOMContentLoaded", "w3-DOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('w3-DOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('w3-DOMContentLoaded', prefetchAssets);" | replace: " type='text/javascript' defer='defer'" , " type='lazyload_int'" }}
+            {{ content_for_header2 | replace: ' async="async" ', ' type="lazyload_int" ' | replace: ' defer="defer" ', ' type="lazyload_int" ' | replace: " src=", " data-src="| replace: "DOMContentLoaded", "w3-DOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('w3-DOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('w3-DOMContentLoaded', prefetchAssets);" | replace: " type='text/javascript' defer='defer'" , " type='lazyload_int'" | replace: '<script type="lazyload_int" async type="module"' , '<script type="lazyload_int" data-w3-type="module"' }}
             <script>var trekkie=[];trekkie.integrations=!0;window.BOOMR={},window.BOOMR.version=true;</script>
         {%- endif -%}
         {% render 'social-meta-info' %}
@@ -181,7 +181,7 @@
                 has-vertical-header
             {%- endif -%}
         "
-        data-money-format="{{ money_format_output }}"
+        data-money-format="{% raw %}${{ amount_no_decimals }}{% endraw %}"
         data-shop-url="{{ shop.url }}"
         data-current-lang="{{ request.locale.iso_code }}"
         data-site-header-layout="{{ settings.header_layout }}"
@@ -220,7 +220,7 @@
             }
         {% endstyle %}
         {% comment %}Inject css-variables end{% endcomment %}
-        {% comment %}Inject @pixelunion/shopify-price-ui/price-ui-globals begin{% endcomment %}
+        Inject @pixelunion/shopify-price-ui/price-ui-globals begin
         {%- capture price -%}{%- render 'price-ui-templates', template: 'price' -%}{%- endcapture -%}
         {%- capture price_percent -%}{%- render 'price-ui-templates', template: 'price-percent' -%}{%- endcapture -%}
         {%- capture price_min -%}{%- render 'price-ui-templates', template: 'price-min' -%}{%- endcapture -%}

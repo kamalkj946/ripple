@@ -18,7 +18,7 @@
           if (
             "SCRIPT" === e[d] &&
             ("web-pixels-manager-setup" === e.id ||
-              e.innerHTML.includes('!window.ga') || e.src.includes('webrex') || (e.src.includes('orbe') && i))  &&
+              e.innerHTML.includes('!window.ga') || e.src.includes('webrex') || (e.src.includes('orbe') || e.src.includes('ws-announcement') && i))  &&
             1 === e.nodeType
           ) {
             if (e.src) {
@@ -40,7 +40,11 @@
   }
 })();	
 </script>
-<style id="w3_bg_load">div:not(.w3_bg), section:not(.w3_bg), iframelazy:not(.w3_bg){ {% unless canonical_url contains '/wishlist-hero' or canonical_url contains '/rewards-page' %}background-image:none !important;{% endunless %} }</style>
+<style id="w3_bg_load">div:not(.w3_bg), section:not(.w3_bg), iframelazy:not(.w3_bg){ {% unless canonical_url contains '/wishlist-hero' or canonical_url contains '/rewards-page' %}background-image:none !important;{% endunless %} }
+	html:not(.mainopt):not(.xh), html:not(.mainopt):not(.w3_bg) * {
+        font-family: unset !important;
+    }
+</style>
 <script>
 	var w3_lazy_load_by_px = 200,
 		blank_image_webp_url = "https://d2pk8plgu825qi.cloudfront.net/wp-content/uploads/blank.pngw3.webp",

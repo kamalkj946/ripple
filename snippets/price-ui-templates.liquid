@@ -83,7 +83,7 @@
         {%- if settings.currency_format == 'money_with_currency_format' -%}
           {{- value | money_with_currency -}}
         {%- else -%}
-          {{- value | money -}}
+          {{- value | money_without_trailing_zeros -}}
         {%- endif -%}
       {%- endif -%}
     </span>
